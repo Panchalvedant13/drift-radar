@@ -103,10 +103,12 @@ xychart-beta
     title "POST /log latency vs concurrency (ms, 100-row batches, 2 vCPU shared)"
     x-axis "concurrent clients" [4, 16, 64]
     y-axis "latency (ms)" 0 --> 1700
-    line "p50" [36.04, 183.62, 835.29]
-    line "p95" [49.36, 269.06, 1386.52]
-    line "p99" [64.83, 301.89, 1669.88]
+    line [36.04, 183.62, 835.29]
+    line [49.36, 269.06, 1386.52]
+    line [64.83, 301.89, 1669.88]
 ```
+
+Lines bottom to top: p50, p95, p99 (mermaid xychart has no legend yet; the raw table below carries the same numbers).
 
 | Concurrency | Requests | Errors | p50 (ms) | p95 (ms) | p99 (ms) | Rows/sec |
 |---|---|---|---|---|---|---|
