@@ -5,9 +5,9 @@
   "runs": 15,
   "detected": 15,
   "missed": 0,
-  "mean_delay_batches": 2.87,
-  "min_delay_batches": 2,
-  "max_delay_batches": 4,
+  "mean_delay_batches": 5.87,
+  "min_delay_batches": 5,
+  "max_delay_batches": 7,
   "batch_size_rows": 250,
   "description": "employment mix moves from (55/25/15/5) to (35/30/20/15) percent"
 }

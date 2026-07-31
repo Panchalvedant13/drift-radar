@@ -23,13 +23,13 @@
       "run": 21,
       "eval_rounds": 60,
       "flagged_evals": 3,
-      "alarmed": true
+      "alarmed": false
     },
     {
       "run": 22,
       "eval_rounds": 60,
       "flagged_evals": 2,
-      "alarmed": true
+      "alarmed": false
     },
     {
       "run": 23,

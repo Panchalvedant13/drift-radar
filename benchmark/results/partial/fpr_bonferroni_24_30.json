@@ -5,7 +5,7 @@
       "run": 24,
       "eval_rounds": 60,
       "flagged_evals": 4,
-      "alarmed": true
+      "alarmed": false
     },
     {
       "run": 25,
@@ -23,7 +23,7 @@
       "run": 27,
       "eval_rounds": 60,
       "flagged_evals": 3,
-      "alarmed": true
+      "alarmed": false
     },
     {
       "run": 28,

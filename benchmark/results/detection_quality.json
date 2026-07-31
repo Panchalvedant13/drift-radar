@@ -1,7 +1,7 @@
 {
   "meta": {
     "generated_by": "benchmark/detection_experiment.py",
-    "generated_at": "2026-07-31T14:29:28Z",
+    "generated_at": "2026-07-31T14:44:56Z",
     "environment": "2 vCPU, 4GB shared container",
     "batch_size_rows": 250,
     "window_size": 2000,
@@ -20,8 +20,8 @@
       "eval_rounds": 1800,
       "eval_rounds_with_any_rejection": 73,
       "fpr_per_evaluation": 0.0406,
-      "runs_reaching_alarm": 11,
-      "run_alarm_rate": 0.3667
+      "runs_reaching_alarm": 4,
+      "run_alarm_rate": 0.1333
     },
     "bonferroni": {
       "runs": 30,
@@ -29,8 +29,8 @@
       "eval_rounds": 1800,
       "eval_rounds_with_any_rejection": 72,
       "fpr_per_evaluation": 0.04,
-      "runs_reaching_alarm": 10,
-      "run_alarm_rate": 0.3333
+      "runs_reaching_alarm": 4,
+      "run_alarm_rate": 0.1333
     },
     "none": {
       "runs": 30,
@@ -38,8 +38,8 @@
       "eval_rounds": 1800,
       "eval_rounds_with_any_rejection": 647,
       "fpr_per_evaluation": 0.3594,
-      "runs_reaching_alarm": 30,
-      "run_alarm_rate": 1.0
+      "runs_reaching_alarm": 28,
+      "run_alarm_rate": 0.9333
     }
   },
   "detection_delay": {
@@ -49,9 +49,9 @@
       "runs": 15,
       "detected": 15,
       "missed": 0,
-      "mean_delay_batches": 2.87,
-      "min_delay_batches": 2,
-      "max_delay_batches": 4,
+      "mean_delay_batches": 5.87,
+      "min_delay_batches": 5,
+      "max_delay_batches": 7,
       "batch_size_rows": 250,
       "description": "employment mix moves from (55/25/15/5) to (35/30/20/15) percent"
     },
@@ -61,9 +61,9 @@
       "runs": 15,
       "detected": 15,
       "missed": 0,
-      "mean_delay_batches": 9.0,
-      "min_delay_batches": 5,
-      "max_delay_batches": 11,
+      "mean_delay_batches": 12.0,
+      "min_delay_batches": 8,
+      "max_delay_batches": 14,
       "batch_size_rows": 250,
       "description": "age mean creeps +0.35 per 250-row batch after the change point"
     },
@@ -73,9 +73,9 @@
       "runs": 15,
       "detected": 15,
       "missed": 0,
-      "mean_delay_batches": 2.87,
-      "min_delay_batches": 2,
-      "max_delay_batches": 3,
+      "mean_delay_batches": 5.87,
+      "min_delay_batches": 5,
+      "max_delay_batches": 6,
       "batch_size_rows": 250,
       "description": "income log-mean shifts from 10.5 to 10.8 (about 35 percent median income jump)"
     },
@@ -85,9 +85,9 @@
       "runs": 15,
       "detected": 15,
       "missed": 0,
-      "mean_delay_batches": 2.53,
-      "min_delay_batches": 2,
-      "max_delay_batches": 3,
+      "mean_delay_batches": 5.53,
+      "min_delay_batches": 5,
+      "max_delay_batches": 6,
       "batch_size_rows": 250,
       "description": "score logit shifts by +0.5, models an upstream scoring regression"
     },
@@ -97,9 +97,9 @@
       "runs": 15,
       "detected": 15,
       "missed": 0,
-      "mean_delay_batches": 2.87,
-      "min_delay_batches": 1,
-      "max_delay_batches": 3,
+      "mean_delay_batches": 5.8,
+      "min_delay_batches": 3,
+      "max_delay_batches": 6,
       "batch_size_rows": 250,
       "description": "utilization beta(2,5) becomes beta(0.7,1.75): same mean 0.286, variance x2.4"
     }

@@ -5,9 +5,9 @@
   "runs": 15,
   "detected": 15,
   "missed": 0,
-  "mean_delay_batches": 2.87,
-  "min_delay_batches": 2,
-  "max_delay_batches": 3,
+  "mean_delay_batches": 5.87,
+  "min_delay_batches": 5,
+  "max_delay_batches": 6,
   "batch_size_rows": 250,
   "description": "income log-mean shifts from 10.5 to 10.8 (about 35 percent median income jump)"
 }

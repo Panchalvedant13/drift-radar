@@ -5,9 +5,9 @@
   "runs": 15,
   "detected": 15,
   "missed": 0,
-  "mean_delay_batches": 9.0,
-  "min_delay_batches": 5,
-  "max_delay_batches": 11,
+  "mean_delay_batches": 12.0,
+  "min_delay_batches": 8,
+  "max_delay_batches": 14,
   "batch_size_rows": 250,
   "description": "age mean creeps +0.35 per 250-row batch after the change point"
 }
