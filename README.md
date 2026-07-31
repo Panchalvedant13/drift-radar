@@ -3,7 +3,7 @@
 **A drift-detection sidecar that watches ML feature and prediction streams and raises statistically justified alarms using two-sample tests under a Benjamini-Hochberg alert budget, cutting false-alarm evaluation rounds on drift-free traffic from 35.9% to 4.1% (measured).**
 
 [![CI](https://github.com/panchalvedant13/drift-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/panchalvedant13/drift-radar/actions/workflows/ci.yml)
-![coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)
+![coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![false alarm rounds](https://img.shields.io/badge/false_alarm_rounds-35.9%25_%E2%86%92_4.1%25-orange)
 
@@ -55,7 +55,7 @@ Failure boundaries: the sidecar is fire-and-forget from the model service's poin
 | numpy | window math, PSI, BH procedure | Vectorized quantile bins and step-up procedure |
 | prometheus-client | /metrics exposition | Real registry with counters, gauges, histogram; native Grafana pairing |
 | uvicorn | ASGI server | Single-worker profile matches the sidecar deployment |
-| pytest + pytest-cov | test suite, 96% line coverage | Detector math and state transitions are exactly the code that must not rot |
+| pytest + pytest-cov | test suite, 95% line coverage | Detector math and state transitions are exactly the code that must not rot |
 | Prometheus + Grafana (compose) | scraping, dashboard, paging rules | Committed under deploy/, validated YAML; see honesty note in Quickstart |
 
 Author-built vs library-provided: scipy provides the two test statistics. The sliding windows, category alignment, PSI, the correction layer, the hysteresis and confirmation state machine, the sidecar API, the metrics exposition and the benchmark harness are this repo's code.
@@ -69,7 +69,7 @@ git clone https://github.com/panchalvedant13/drift-radar.git
 cd drift-radar
 python3 -m venv venv
 ./venv/bin/pip install -e ".[dev]"
-./venv/bin/pytest -q                      # 61 tests, all green
+./venv/bin/pytest -q                      # 63 tests, all green
 ```
 
 Start the sidecar, then stream demo data and watch the alarm latch:
