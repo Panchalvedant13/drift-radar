@@ -1,0 +1,48 @@
+# drift-radar observability stack.
+# Note: the service itself was benchmarked bare (uvicorn in a 2 vCPU container),
+# this compose stack is provided for local observability and was validated as
+# YAML, not executed in the build sandbox (no docker daemon there).
+services:
+  drift-radar:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DRIFTRADAR_WINDOW_SIZE: "2000"
+      DRIFTRADAR_MIN_WINDOW: "500"
+      DRIFTRADAR_ALPHA: "0.05"
+      DRIFTRADAR_CORRECTION: "bh"
+      DRIFTRADAR_SNAPSHOT_PATH: /data/radar.snapshot.json
+    volumes:
+      - radar-data:/data
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - drift-radar
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    ports:
+      - "3000:3000"
+    environment:
+      # local demo only, set real credentials via env or secrets in production
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  radar-data:

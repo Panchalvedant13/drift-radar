@@ -1,0 +1,114 @@
+{
+  "title": "drift-radar",
+  "uid": "driftradar-main",
+  "schemaVersion": 39,
+  "editable": true,
+  "time": { "from": "now-3h", "to": "now" },
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "state-timeline",
+      "title": "Alert state per stream (0 OK, 1 WARN, 2 ALARM)",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "driftradar_feature_state",
+          "legendFormat": "{{feature}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "OK", "color": "green" }, "1": { "text": "WARN", "color": "yellow" }, "2": { "text": "ALARM", "color": "red" } } }
+          ],
+          "max": 2,
+          "min": 0
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Per-feature test p-value (log scale)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "driftradar_feature_p_value", "legendFormat": "{{feature}}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "scaleDistribution": { "type": "log", "log": 10 } }, "min": 0.000001, "max": 1 },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Per-feature PSI (0.10 warn band, 0.25 alarm band)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "driftradar_feature_psi", "legendFormat": "{{feature}}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "thresholdsStyle": { "mode": "line" } },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "yellow", "value": 0.1 }, { "color": "red", "value": 0.25 } ] }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Ingestion rate (rows/sec)",
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "rate(driftradar_rows_ingested_total[5m])", "legendFormat": "rows/s", "refId": "A" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "/log latency p95 (server side, seconds)",
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 16 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(driftradar_log_latency_seconds_bucket[5m]))", "legendFormat": "p95", "refId": "A" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Live window fill (rows, min_window=500 line)",
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 16 },
+      "targets": [
+        { "expr": "driftradar_window_rows", "legendFormat": "{{feature}}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "thresholdsStyle": { "mode": "line" } },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 500 } ] }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "ALARM transitions total",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 23 },
+      "targets": [
+        { "expr": "sum(driftradar_alarm_transitions_total)", "refId": "A" }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Rejected ingest requests",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 23 },
+      "targets": [
+        { "expr": "sum(driftradar_ingest_errors_total)", "refId": "A" }
+      ]
+    }
+  ]
+}
