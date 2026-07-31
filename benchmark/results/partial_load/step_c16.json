@@ -1,0 +1,12 @@
+{
+  "concurrency": 16,
+  "duration_s": 15.12,
+  "requests": 1258,
+  "errors": 0,
+  "rows_ingested": 125800,
+  "rows_per_sec": 8322.5,
+  "p50_ms": 183.62,
+  "p95_ms": 269.06,
+  "p99_ms": 301.89,
+  "mean_ms": 191.6
+}

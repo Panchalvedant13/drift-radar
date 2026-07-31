@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "generated_by": "benchmark/load_test.py",
+    "generated_at": "2026-07-31T14:47:52Z",
+    "environment": "2 vCPU, 4GB shared container",
+    "server": "uvicorn, single worker, single process",
+    "batch_rows": 100,
+    "payload": "8 features (5 numeric, 3 categorical) plus prediction per row",
+    "note": "client and server share the same 2 vCPU container, so client overhead is included in reported latencies"
+  },
+  "steps": [
+    {
+      "concurrency": 4,
+      "duration_s": 15.04,
+      "requests": 1706,
+      "errors": 0,
+      "rows_ingested": 170600,
+      "rows_per_sec": 11340.4,
+      "p50_ms": 36.04,
+      "p95_ms": 49.36,
+      "p99_ms": 64.83,
+      "mean_ms": 35.22
+    },
+    {
+      "concurrency": 16,
+      "duration_s": 15.12,
+      "requests": 1258,
+      "errors": 0,
+      "rows_ingested": 125800,
+      "rows_per_sec": 8322.5,
+      "p50_ms": 183.62,
+      "p95_ms": 269.06,
+      "p99_ms": 301.89,
+      "mean_ms": 191.6
+    },
+    {
+      "concurrency": 64,
+      "duration_s": 15.66,
+      "requests": 1062,
+      "errors": 0,
+      "rows_ingested": 106200,
+      "rows_per_sec": 6782.2,
+      "p50_ms": 835.29,
+      "p95_ms": 1386.52,
+      "p99_ms": 1669.88,
+      "mean_ms": 921.03
+    }
+  ]
+}
