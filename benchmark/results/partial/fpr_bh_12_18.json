@@ -1,0 +1,41 @@
+{
+  "correction": "bh",
+  "runs": [
+    {
+      "run": 12,
+      "eval_rounds": 60,
+      "flagged_evals": 0,
+      "alarmed": false
+    },
+    {
+      "run": 13,
+      "eval_rounds": 60,
+      "flagged_evals": 1,
+      "alarmed": false
+    },
+    {
+      "run": 14,
+      "eval_rounds": 60,
+      "flagged_evals": 0,
+      "alarmed": false
+    },
+    {
+      "run": 15,
+      "eval_rounds": 60,
+      "flagged_evals": 12,
+      "alarmed": true
+    },
+    {
+      "run": 16,
+      "eval_rounds": 60,
+      "flagged_evals": 7,
+      "alarmed": true
+    },
+    {
+      "run": 17,
+      "eval_rounds": 60,
+      "flagged_evals": 10,
+      "alarmed": true
+    }
+  ]
+}

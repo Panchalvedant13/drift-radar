@@ -1,0 +1,13 @@
+{
+  "scenario": "variance_change",
+  "target_stream": "utilization",
+  "correction": "bh",
+  "runs": 15,
+  "detected": 15,
+  "missed": 0,
+  "mean_delay_batches": 2.87,
+  "min_delay_batches": 1,
+  "max_delay_batches": 3,
+  "batch_size_rows": 250,
+  "description": "utilization beta(2,5) becomes beta(0.7,1.75): same mean 0.286, variance x2.4"
+}

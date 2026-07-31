@@ -1,0 +1,13 @@
+{
+  "scenario": "prediction_shift",
+  "target_stream": "__prediction__",
+  "correction": "bh",
+  "runs": 15,
+  "detected": 15,
+  "missed": 0,
+  "mean_delay_batches": 2.53,
+  "min_delay_batches": 2,
+  "max_delay_batches": 3,
+  "batch_size_rows": 250,
+  "description": "score logit shifts by +0.5, models an upstream scoring regression"
+}
