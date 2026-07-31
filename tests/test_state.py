@@ -56,3 +56,48 @@ def test_invalid_hysteresis_rejected():
 
     with pytest.raises(ValueError):
         AlertStateMachine(0, 3)
+
+
+def test_confirmation_blocks_correlated_streak():
+    """Two rejections on overlapping data must not alarm before the window refreshes."""
+    m = AlertStateMachine(alarm_consecutive=2, clear_consecutive=3, confirm_rows=1000)
+    m.update(True, rows_seen=2000)
+    tr = m.update(True, rows_seen=2250)  # only 250 fresh rows since WARN
+    assert tr.current == AlertState.WARN
+    tr = m.update(True, rows_seen=3100)  # 1100 fresh rows, evidence refreshed
+    assert tr.current == AlertState.ALARM
+
+
+def test_confirmation_resets_after_recovery():
+    m = AlertStateMachine(alarm_consecutive=2, clear_consecutive=2, confirm_rows=1000)
+    m.update(True, rows_seen=1000)
+    m.update(False, rows_seen=1250)
+    m.update(False, rows_seen=1500)
+    assert m.state == AlertState.OK
+    m.update(True, rows_seen=1750)
+    tr = m.update(True, rows_seen=2000)  # fresh WARN entry, 250 fresh rows only
+    assert tr.current == AlertState.WARN
+
+
+def test_severe_bypasses_confirmation():
+    m = AlertStateMachine(alarm_consecutive=2, clear_consecutive=3, confirm_rows=10_000)
+    m.update(True, rows_seen=100)
+    tr = m.update(True, severe=True, rows_seen=200)
+    assert tr.current == AlertState.ALARM
+
+
+def test_confirmation_disabled_without_rows():
+    m = AlertStateMachine(alarm_consecutive=2, clear_consecutive=3, confirm_rows=1000)
+    m.update(True)
+    tr = m.update(True)
+    assert tr.current == AlertState.ALARM
+
+
+def test_confirmation_roundtrip_serialization():
+    m = AlertStateMachine(2, 3, confirm_rows=1000)
+    m.update(True, rows_seen=500)
+    m2 = AlertStateMachine.from_dict(m.to_dict(), 2, 3, confirm_rows=1000)
+    tr = m2.update(True, rows_seen=600)
+    assert tr.current == AlertState.WARN
+    tr = m2.update(True, rows_seen=1600)
+    assert tr.current == AlertState.ALARM

@@ -35,6 +35,11 @@ class Settings(BaseModel):
     clear_consecutive: int = Field(
         default=3, gt=0, description="Consecutive clean evaluations before state de-escalates"
     )
+    confirm_window_fraction: float = Field(
+        default=0.5, ge=0, le=1,
+        description="Fraction of the window that must refresh with fresh rows between "
+                    "entering WARN and escalating to ALARM (0 disables confirmation)",
+    )
     eval_interval: int = Field(
         default=500, gt=0, description="Evaluate detectors every N ingested rows"
     )

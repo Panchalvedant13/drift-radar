@@ -153,8 +153,13 @@ class DriftRadar:
 
     def _new_machine(self) -> AlertStateMachine:
         return AlertStateMachine(
-            self.settings.alarm_consecutive, self.settings.clear_consecutive
+            self.settings.alarm_consecutive,
+            self.settings.clear_consecutive,
+            confirm_rows=self._confirm_rows(),
         )
+
+    def _confirm_rows(self) -> int:
+        return int(self.settings.confirm_window_fraction * self.settings.window_size)
 
     @property
     def has_reference(self) -> bool:
@@ -262,7 +267,7 @@ class DriftRadar:
             psi = res.psi if res.psi is not None else 0.0
             breached = bool(rej) or psi >= self.settings.psi_warn
             severe = psi >= self.settings.psi_alarm
-            tr = self._machines[res.feature].update(breached, severe)
+            tr = self._machines[res.feature].update(breached, severe, rows_seen=self._rows_seen)
             self._last_results[res.feature] = {
                 "feature": res.feature,
                 "kind": res.kind,
@@ -399,7 +404,8 @@ class DriftRadar:
                 self._window_predictions.extend(payload["win_predictions"])
             for name, data in payload.get("machines", {}).items():
                 self._machines[name] = AlertStateMachine.from_dict(
-                    data, self.settings.alarm_consecutive, self.settings.clear_consecutive
+                    data, self.settings.alarm_consecutive, self.settings.clear_consecutive,
+                    confirm_rows=self._confirm_rows(),
                 )
             self._rows_seen = int(payload.get("rows_seen", 0))
             self._reference_registered_at = payload.get("saved_at", time.time())
