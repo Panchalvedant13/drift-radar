@@ -177,28 +177,51 @@ class DriftRadar:
         """
         if not self.has_reference:
             raise NoReferenceError("no reference registered, POST /reference first")
+        # Validate and convert the whole batch before touching any window, so
+        # a bad row rejects the batch atomically instead of half-ingesting it.
+        prepared: list[tuple[list[tuple[str, float]], list[tuple[str, str]], float | None]] = []
+        for i, row in enumerate(rows):
+            numeric_updates: list[tuple[str, float]] = []
+            categorical_updates: list[tuple[str, str]] = []
+            features = row.get("features") or {}
+            for name, value in features.items():
+                if name in self._windows_numeric:
+                    if value is None:
+                        continue
+                    try:
+                        v = float(value)
+                    except (TypeError, ValueError) as exc:
+                        raise SchemaError(
+                            f"row {i}: numeric feature {name!r} got non-numeric value"
+                        ) from exc
+                    if np.isfinite(v):
+                        numeric_updates.append((name, v))
+                elif name in self._windows_categorical:
+                    if value is None:
+                        continue
+                    categorical_updates.append((name, str(value)))
+                else:
+                    raise SchemaError(f"row {i}: unknown feature {name!r} not in reference")
+            pred = row.get("prediction")
+            pred_value: float | None = None
+            if pred is not None and self._window_predictions is not None:
+                try:
+                    pred_value = float(pred)
+                except (TypeError, ValueError) as exc:
+                    raise SchemaError(f"row {i}: prediction is not numeric") from exc
+                if not np.isfinite(pred_value):
+                    pred_value = None
+            prepared.append((numeric_updates, categorical_updates, pred_value))
+
         transitions: list[dict] = []
         with self._lock:
-            for row in rows:
-                features = row.get("features") or {}
-                for name, value in features.items():
-                    if name in self._windows_numeric:
-                        if value is None:
-                            continue
-                        v = float(value)
-                        if np.isfinite(v):
-                            self._windows_numeric[name].add(v)
-                    elif name in self._windows_categorical:
-                        if value is None:
-                            continue
-                        self._windows_categorical[name].add(str(value))
-                    else:
-                        raise SchemaError(f"unknown feature {name!r} not in reference")
-                pred = row.get("prediction")
-                if pred is not None and self._window_predictions is not None:
-                    v = float(pred)
-                    if np.isfinite(v):
-                        self._window_predictions.add(v)
+            for numeric_updates, categorical_updates, pred_value in prepared:
+                for name, v in numeric_updates:
+                    self._windows_numeric[name].add(v)
+                for name, label in categorical_updates:
+                    self._windows_categorical[name].add(label)
+                if pred_value is not None and self._window_predictions is not None:
+                    self._window_predictions.add(pred_value)
                 self._rows_seen += 1
                 self._rows_since_eval += 1
             evaluated = False

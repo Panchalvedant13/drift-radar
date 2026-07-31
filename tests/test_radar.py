@@ -181,3 +181,20 @@ def test_gradual_drift_eventually_alarms(rng):
             alarmed_at = step
             break
     assert alarmed_at is not None, "gradual drift never alarmed"
+
+
+def test_batch_with_bad_row_is_rejected_atomically(settings, rng):
+    """A validation error anywhere in the batch must ingest nothing."""
+    radar = make_radar(settings, rng)
+    good = stream_rows(rng, 3)
+    bad = [{"features": {"income": 100.0}}, {"features": {"nope": 1.0}}]
+    with pytest.raises(SchemaError):
+        radar.log_rows(good + bad)
+    assert radar.status()["rows_seen"] == 0
+
+
+def test_non_numeric_value_rejected_with_row_index(settings, rng):
+    radar = make_radar(settings, rng)
+    with pytest.raises(SchemaError, match="row 0"):
+        radar.log_rows([{"features": {"income": "not-a-number"}}])
+    assert radar.status()["rows_seen"] == 0
